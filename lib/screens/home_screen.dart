@@ -21,14 +21,14 @@ class _HomeScreenState extends State<HomeScreen> {
     fetchCategories();
   }
 
-  // 🟠 1. جلب التصنيفات
+
   Future<void> fetchCategories() async {
     final dio = Dio();
     final res = await dio.get('https://dummyjson.com/products/categories');
 
     if (res.statusCode == 200) {
       setState(() {
-        print(res.data); // شوفي شكل الداتا في الكونسول
+        print(res.data); 
         categories = (res.data as List)
             .map((cat) => cat['name'] as String)
             .toList();
@@ -40,7 +40,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // 🟠 2. دالة لجلب منتجات كاتيجوري معين (هنستخدمها بعدين)
   Future<void> fetchProductsByCategory(String category) async {
     setState(() {
       isLoading = true;
@@ -56,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
       setState(() {
         products = res.data['products'];
         isLoading = false;
-        // print("✅ Products for $category: ${res.data['products'].length}");
+        
       });
     }
   }
